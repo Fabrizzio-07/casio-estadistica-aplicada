@@ -1,0 +1,26 @@
+name: Pruebas de escritorio
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  escritorio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Dependencias de pruebas
+        run: python -m pip install -r requirements-desktop.txt
+      - name: Reconstruir instalador SUB09B
+        run: python tools/empaquetar_sub09b.py
+      - name: Reconstruir actualización SUB09B de 119 archivos
+        run: python tools/empaquetar_sub09b_actual.py
+      - name: Ejecutar todas las suites por revisión y guardar resultados
+        run: python tools/ejecutar_validacion.py

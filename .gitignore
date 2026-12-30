@@ -1,0 +1,38 @@
+# Historial, respaldos y material académico local: fuera del árbol público.
+/00_Entradas/
+/01_Referencias/
+/01_Referencias.zip
+/02_Desarrollo/
+/03_Formularios/
+/04_Pruebas/
+/05_Documentacion/
+/06_Salidas/
+/07_Backups/
+/recursos-locales/
+/backups/
+/docs/desarrollo/INVENTARIO_SHA256.csv
+/docs/desarrollo/DUPLICADOS_SHA256.md
+
+# Entregables locales: publicar mediante Releases tras validación.
+/dist/*.zip
+/dist/**/*.zip
+*.pyc
+__pycache__/
+.pytest_cache/
+.uv-cache/
+.uv-python/
+.venv/
+*.aux
+*.log
+*.out
+*.toc
+_validacion09b_*/
+
+# Copias locales de suites y generadores históricos no adaptados.
+/tests/pc4/
+/tests/sub09b/auditar_ayudas.py
+/tests/sub09b/crear_*.py
+/tests/sub09b/cruzar_fuentes.py
+/tests/sub09b/ejecutar.py
+/tests/sub09b/evidencia_sub.py
+/tests/sub09b/verificar_zip.py

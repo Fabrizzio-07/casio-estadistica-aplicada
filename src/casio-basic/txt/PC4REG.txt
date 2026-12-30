@@ -1,0 +1,717 @@
+'ProgramMode:RUN
+Lbl 0
+ClrText
+Blue Locate 1,1,"PC4 REGRESION"
+Locate 1,2,"1 Ajustar regresion"
+Locate 1,3,"2 o F2 Series"
+Locate 1,4,"Theta: teclado"
+Locate 1,5,"EXIT Salir"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta=0
+Theta=47=>Stop
+Theta=72=>Goto 1
+If Theta=69 Or Theta=62
+Then Prog "PC4SER"
+IfEnd
+Goto 0
+Lbl 1
+ClrText
+Red Locate 1,1,"Confirmar espacio"
+Locate 1,2,"Mat R,S,T,U,V,W,X,Z"
+Locate 1,3,"List 6 se reemplaza"
+Locate 1,4,"Escalares A..Z,Theta"
+Locate 1,5,"EXE aceptar"
+Locate 1,6,"EXIT volver"
+Locate 1,7,"Mat Ans temporal"
+Lbl G
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta=0
+Theta=47=>Goto 0
+Theta=31=>Goto 2
+Goto G
+Lbl 2
+ClrText
+Blue Locate 1,1,"Fuente de datos"
+Locate 1,2,"1 Matrices   2 Listas"
+Locate 1,3,"3 Manual"
+Locate 1,4,"EXIT volver"
+Lbl F
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta=0
+Theta=47=>Goto 0
+Theta=72=>Goto L
+Theta=62=>Goto M
+Theta=52=>Goto N
+Goto F
+Lbl L
+1->G
+Dim Mat A->List 6
+List 6[1]->N
+List 6[2]<>1=>Goto 8
+Dim Mat B->List 6
+List 6[1]<>N=>Goto 8
+List 6[2]->K
+Goto P
+Lbl M
+2->G
+"Cantidad de X (1..4)"?->K
+Int K<>K=>Goto 8
+K<1=>Goto 8
+K>4=>Goto 8
+Dim List 1->N
+Dim List 2->Z
+Z<>N=>Goto 8
+K=1=>Goto P
+Dim List 3->Z
+Z<>N=>Goto 8
+K=2=>Goto P
+Dim List 4->Z
+Z<>N=>Goto 8
+K=3=>Goto P
+Dim List 5->Z
+Z<>N=>Goto 8
+Goto P
+Lbl N
+3->G
+"Cantidad de X (1..4)"?->K
+Int K<>K=>Goto 8
+K<1=>Goto 8
+K>4=>Goto 8
+"Numero de filas"?->N
+Lbl P
+ClrText
+"0 Sin 1 Crear 2 Ya"?->F
+Int F<>F=>Goto 8
+F<0=>Goto 8
+F>2=>Goto 8
+0->O
+F>0=>1->O
+K+O->D
+F=2=>K->D
+N<=D=>Goto 8
+N>120=>Goto 8
+Int N<>N=>Goto 8
+4->P
+"Alfa (0 usa 0.05)"?->Q
+Q=0=>0.05->Q
+Q<=0=>Goto 8
+Q>=1=>Goto 8
+ClrText
+Blue Locate 1,1,"MODO DE RESULTADOS"
+Locate 1,2,"EXE Desarrollo"
+Locate 1,3,"2 Rapido"
+Locate 1,4,"EXIT Volver"
+Locate 1,5,"Mat Ans se reemplaza"
+Lbl Q
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta=0
+Theta=47=>Goto 0
+(Theta<>31 And Theta<>62)=>Goto Q
+0->S
+Theta=62=>1->S
+While Getkey<>0
+WhileEnd
+0->Z
+If G=1
+Then Mat A->Mat U
+Mat B->Mat V
+IfEnd
+If G=2
+Then List->Mat(List 1)->Mat U
+If K=1
+Then List->Mat(List 2)->Mat V
+IfEnd
+If K=2
+Then List->Mat(List 2,List 3)->Mat V
+IfEnd
+If K=3
+Then List->Mat(List 2,List 3,List 4)->Mat V
+IfEnd
+If K=4
+Then List->Mat(List 2,List 3,List 4,List 5)->Mat V
+IfEnd
+IfEnd
+If G=3
+Then {N,1}->Dim Mat U
+{N,K}->Dim Mat V
+For 1->I To N
+ClrText
+Locate 1,1,"Observacion"
+Locate 14,1,I
+"Y"?->B
+B->Mat U[I,1]
+For 1->J To K
+ClrText
+Locate 1,1,"Fila"
+Locate 7,1,I
+Locate 1,2,"Predictor"
+Locate 12,2,J
+"X"?->B
+B->Mat V[I,J]
+Next
+Next
+IfEnd
+If S=0
+Then ClrText
+Locate 1,1,"1 DATOS DE ENTRADA"
+Locate 1,2,"n filas"
+Locate 12,2,N
+Locate 1,3,"Cols Mat V"
+Locate 12,3,K
+Locate 1,4,"p parametros"
+Locate 15,4,D
+Locate 1,5,"k regresores"
+Locate 15,5,D-O
+Locate 1,6,"Y en U, X en V"
+Locate 1,7,"EXE sig / EXIT menu"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta<>31 And Theta<>47
+If Theta=31
+Then ClrText
+"Y: Mat U"Disps
+Mat UDisps
+ClrText
+"X entrada: Mat V"Disps
+Mat VDisps
+IfEnd
+IfEnd
+(S=0 And Theta=47)=>Goto 0
+F=0=>Goto U
+F=2=>Goto V
+Mat U->Mat S
+Fill(1,Mat S)
+Augment(Mat S,Mat V)->Mat X
+Goto W
+Lbl U
+Mat V->Mat X
+Goto W
+Lbl V
+For 1->I To N
+If Mat V[I,1]<>1
+Then 1->Z
+IfEnd
+Next
+Z>0=>Goto 8
+Mat V->Mat X
+K-1->K
+Lbl W
+If S=0
+Then ClrText
+"2 DISENO X: MAT X"Disps
+Mat XDisps
+IfEnd
+Trn Mat X*Mat X->Mat T
+If S=0
+Then ClrText
+"3 X'X: MAT T TEMP"Disps
+Mat TDisps
+IfEnd
+Trn Mat X*Mat U->Mat R
+If S=0
+Then ClrText
+"4 X'Y: MAT R"Disps
+Mat RDisps
+IfEnd
+Trn Mat U*Mat U
+Mat Ans[1,1]->H
+If S=0
+Then ClrText
+Locate 1,1,"5 Y'Y: ESCALAR H"
+Locate 1,3,H
+Locate 1,7,"EXE sig / EXIT menu"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta<>31 And Theta<>47
+IfEnd
+(S=0 And Theta=47)=>Goto 0
+Det Mat T=0=>Goto 9
+Mat T^<-1>*Mat R->Mat W
+Mat T^<-1>->Mat S
+For 1->I To D
+Mat T[I,I]*Mat S[I,I]->Y
+If Y<=0 Or Y>10000000000
+Then 1->Z
+IfEnd
+Next
+Z>0=>Goto 9
+Mat S->Mat T
+If S=0
+Then ClrText
+"6 INV X'X: MAT T"Disps
+Mat TDisps
+ClrText
+"7 BETA: MAT W"Disps
+Mat WDisps
+IfEnd
+Mat U-Mat X*Mat W->Mat Z
+Trn Mat Z*Mat Z
+Mat Ans[1,1]->E
+Mat->List(Mat U,1)->List 6
+Mean(List 6)->M
+Sum ((List 6-M)^<2>)->C
+N-D->L
+E/L->B
+If S=0
+Then ClrText
+"8 AJUSTADOS: MAT ANS"Disps
+Mat X*Mat WDisps
+ClrText
+"9 RESIDUOS: MAT Z"Disps
+Mat ZDisps
+ClrText
+"10 COV BETA: MAT ANS"Disps
+B*Mat TDisps
+IfEnd
+S=0=>Goto Z
+ClrText
+"BETA: MAT W"Disps
+Mat WDisps
+ClrText
+Locate 1,1,"RESUMEN DEL AJUSTE"
+Locate 1,2,"SSE"
+Locate 8,2,RndFix(E,P)
+Locate 1,3,"MSE"
+Locate 8,3,RndFix(B,P)
+Locate 1,7,"EXE / EXIT menu"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta<>31 And Theta<>47
+Goto 3
+Lbl Z
+0->G
+O->F
+Goto Y
+Lbl 3
+ClrText
+Blue Locate 1,1,"PC4 MODELO AJUSTADO"
+Locate 1,2,"1 Beta   2 ANOVA"
+Locate 1,3,"3 Contraste t"
+Locate 1,4,"4 Hipotesis general"
+Locate 1,5,"5 IC e IP"
+Locate 1,6,"6 Matrices"
+Locate 1,7,"F3 Decimal / EXIT"
+Lbl H
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta=0
+Theta=47=>Goto 0
+Theta=62=>Goto 4
+Theta=52=>Goto 5
+Theta=73=>Goto 6
+Theta=63=>Goto 7
+Theta=53=>Goto I
+If Theta=59
+Then ClrText
+"Decimales 0..6"?->Y
+If Y>=0 And Y<=6 And Int Y=Y
+Then Y->P
+IfEnd
+IfEnd
+If Theta=72
+Then ClrText
+"Beta: Mat W"Disps
+Mat WDisps
+IfEnd
+Goto 3
+Lbl I
+ClrText
+"Y original: Mat U"Disps
+Mat UDisps
+ClrText
+"X entrada: Mat V"Disps
+Mat VDisps
+ClrText
+"X diseno: Mat X"Disps
+Mat XDisps
+ClrText
+"X'X: Mat Ans temp"Disps
+Trn Mat X*Mat XDisps
+ClrText
+"X'Y: Mat R"Disps
+Mat RDisps
+ClrText
+Locate 1,1,"Y'Y: escalar H"
+Locate 1,3,H
+Locate 1,7,"EXE sig / EXIT menu"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta<>31 And Theta<>47
+Theta=47=>Goto 3
+ClrText
+"Inversa Xtx: T"Disps
+Mat TDisps
+ClrText
+"Cov beta: Mat Ans"Disps
+B*Mat TDisps
+ClrText
+"Ajustados: Mat Ans"Disps
+Mat X*Mat WDisps
+ClrText
+"Residuos: Mat Z"Disps
+Mat ZDisps
+Goto 3
+Lbl 4
+ClrText
+1->G
+"Alfa (0 usa 0.05)"?->Q
+Q=0=>0.05->Q
+(Q<=0 Or Q>=1)=>Goto 3
+"0 No centrada"
+"1 Centrada"?->F
+(F<>0 And F<>1)=>Goto 3
+Lbl Y
+(F=1 And O=0)=>Goto J
+H->J
+If F=1
+Then C->J
+IfEnd
+D-F->I
+(J<0 Or E>J)=>Goto J
+ClrText
+If F=1
+Then Locate 1,1,"11 ANOVA centrada"
+Else Locate 1,1,"11 ANOVA no centrada"
+IfEnd
+Locate 1,2,"SSR"
+Locate 8,2,RndFix(J-E,P)
+Locate 1,3,"SSE"
+Locate 8,3,RndFix(E,P)
+Locate 1,4,"SST"
+Locate 8,4,RndFix(J,P)
+Locate 1,5,"gl R/E/T"
+Locate 11,5,I
+Locate 15,5,L
+Locate 19,5,N-F
+Locate 1,7,"EXE sig / EXIT menu"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta<>31 And Theta<>47
+Theta=47=>Goto 3
+ClrText
+Locate 1,1,"ANOVA: CM Y R2"
+Locate 1,2,"MSR"
+If I>0
+Then Locate 10,2,RndFix((J-E)/I,P)
+Else Locate 10,2,"-"
+IfEnd
+Locate 1,3,"MSE"
+Locate 10,3,RndFix(B,P)
+Locate 1,4,"R2"
+Locate 1,5,"R2 ajust."
+If J>0
+Then Locate 10,4,RndFix(1-E/J,P)
+If F=1
+Then Locate 10,5,RndFix(1-B/(J/(N-1)),P)
+Else Locate 10,5,"-"
+IfEnd
+Else Locate 10,4,"-"
+Locate 10,5,"-"
+IfEnd
+If F=1
+Then Locate 1,6,"H0 pendientes=0"
+Else Locate 1,6,"H0 todo beta=0"
+IfEnd
+Locate 1,7,"EXE sig / EXIT menu"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta<>31 And Theta<>47
+Theta=47=>Goto 3
+J=0=>Goto X
+(B<=0 Or I<=0)=>Goto A
+(J-E)/(I*B)->J
+G=1=>Goto B
+ClrText
+Locate 1,1,"12 ANOVA: F GLOBAL"
+Locate 1,2,"F"
+Locate 7,2,RndFix(J,P)
+Locate 1,3,"gl num"
+Locate 12,3,I
+Locate 1,4,"gl den"
+Locate 12,4,L
+Locate 1,6,"Menu 2: F y p-valor"
+Locate 1,7,"EXE / EXIT menu"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta<>31 And Theta<>47
+Goto 3
+Lbl X
+ClrText
+"SST cero"
+"R2 y F no definidos"Disps
+Goto 3
+Lbl 5
+ClrText
+"Alfa (0 usa 0.05)"?->Q
+Q=0=>0.05->Q
+(Q<=0 Or Q>=1)=>Goto 3
+"Indice beta (0..k)"?->J
+(Int J<>J Or J<1-O Or J>K)=>Goto 3
+"Bajo H0 beta ="?->Y
+"Cola 0=bi 1=iz 2=de"?->F
+(F<0 Or F>2 Or Int F<>F)=>Goto 3
+(B<=0)=>Goto A
+J+O->J
+(Mat W[J,1]-Y)/Sqrt(B*Mat T[J,J])->J
+ClrText
+Locate 1,1,"CONTRASTE t"
+Locate 1,2,"t calc"
+Locate 10,2,RndFix(J,P)
+Locate 1,3,"gl"
+Locate 10,3,L
+Locate 1,4,"Alfa"
+Locate 10,4,Q
+If F=0
+Then Locate 1,5,"RR: |t_calc|>=t_crit"
+IfEnd
+If F=1
+Then Locate 1,5,"RR: t_calc<=t_crit"
+IfEnd
+If F=2
+Then Locate 1,5,"RR: t_calc>=t_crit"
+IfEnd
+Locate 1,7,"EXE crit/p  EXIT menu"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta<>31 And Theta<>47
+Theta=47=>Goto 3
+Q->Z
+F=0=>Q/2->Z
+Z->Y
+InvTCD(Y,L)
+Ans->X
+tCD(X,1Exp99,L)
+Ans->Theta
+If Abs (Theta-Z)>0.000001*Z
+Then 0-X->X
+tCD(X,1Exp99,L)
+Ans->Theta
+IfEnd
+If Abs (Theta-Z)<=0.000001*Z
+Then 1->Z
+Else 0->Z
+IfEnd
+F=1=>0-X->X
+J->Y
+F=0=>Abs J->Y
+F=1=>0-J->Y
+tCD(Y,1Exp99,L)
+Ans->Y
+F=0=>2*Y->Y
+Goto C
+Lbl 6
+ClrText
+Locate 1,1,"HIPOTESIS GENERAL"
+Locate 1,2,"K:p x q  M:q x 1"
+Locate 1,3,"H0: K'Beta=M"
+Locate 1,4,"Leer Mat K y Mat M"
+Locate 1,7,"EXE acepta EXIT menu"
+Lbl K
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta=0
+Theta=47=>Goto 3
+Theta=31=>Goto D
+Goto K
+Lbl D
+"Alfa (0 usa 0.05)"?->Q
+Q=0=>0.05->Q
+(Q<=0 Or Q>=1)=>Goto 3
+(B<=0)=>Goto A
+Dim Mat K->List 6
+List 6[1]<>D=>Goto E
+List 6[2]->I
+I>D=>Goto E
+Dim Mat M->List 6
+List 6[1]<>I=>Goto E
+List 6[2]<>1=>Goto E
+Trn Mat K*Mat T*Mat K->Mat S
+(Det Mat S<=0)=>Goto E
+Trn Mat K*Mat W-Mat M->Mat R
+Trn Mat R*Mat S^<-1>*Mat R
+Mat Ans[1,1]/(I*B)->J
+Trn Mat X*Mat U->Mat R
+Goto B
+Lbl 7
+ClrText
+"Alfa (0 usa 0.05)"?->Q
+Q=0=>0.05->Q
+(Q<=0 Or Q>=1)=>Goto 3
+"1 Media  2 Futuro"?->F
+(F<>1 And F<>2)=>Goto 3
+(B<=0)=>Goto A
+{D,1}->Dim Mat S
+If O=1
+Then 1->Mat S[1,1]
+IfEnd
+For 1+O->I To D
+ClrText
+Locate 1,1,"Predictor"
+Locate 12,1,I-O
+"Valor"?->Y
+Y->Mat S[I,1]
+Next
+Trn Mat S*Mat W
+Mat Ans[1,1]->J
+Trn Mat S*Mat T*Mat S
+Sqrt(B*(Mat Ans[1,1]+F-1))->Y
+ClrText
+Locate 1,1,"INTERVALO"
+Locate 1,2,"Estimado"
+Locate 11,2,RndFix(J,P)
+Locate 1,3,"EE"
+Locate 11,3,RndFix(Y,P)
+Locate 1,4,"gl"
+Locate 11,4,L
+Locate 1,5,"Alfa"
+Locate 11,5,Q
+Locate 1,7,"EXE sig / EXIT menu"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta<>31 And Theta<>47
+Theta=47=>Goto 3
+Q/2->Z
+InvTCD(Z,L)
+Ans->X
+tCD(X,1Exp99,L)
+Ans->Theta
+If Abs (Theta-Z)>0.000001*Z
+Then 0-X->X
+tCD(X,1Exp99,L)
+Ans->Theta
+IfEnd
+Abs (Theta-Z)>0.000001*Z=>Goto O
+ClrText
+Locate 1,1,"LIMITES DEL INTERVALO"
+Locate 1,2,"t crit."
+Locate 11,2,RndFix(X,P)
+Locate 1,3,"Inferior"
+Locate 11,3,RndFix(J-X*Y,P)
+Locate 1,4,"Superior"
+Locate 11,4,RndFix(J+X*Y,P)
+Locate 1,7,"EXE / EXIT menu"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta<>31 And Theta<>47
+Goto 3
+Lbl B
+ClrText
+Locate 1,1,"F COLA DERECHA"
+Locate 1,2,"F calc"
+Locate 9,2,RndFix(J,P)
+Locate 1,3,"gl num"
+Locate 9,3,I
+Locate 1,4,"gl den"
+Locate 9,4,L
+Locate 1,5,"Alfa"
+Locate 9,5,Q
+Locate 1,6,"RR: F_calc>=F_crit"
+Locate 1,7,"EXE crit/p  EXIT menu"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta<>31 And Theta<>47
+Theta=47=>Goto 3
+Q->Y
+InvFCD(Y,I,L)
+Ans->X
+FCD(X,1Exp99,I,L)
+Ans->Theta
+If Abs (Theta-Q)>0.000001*Q And 1-Q<1
+Then 1-Q->Y
+InvFCD(Y,I,L)
+Ans->X
+FCD(X,1Exp99,I,L)
+Ans->Theta
+IfEnd
+0->Z
+Abs (Theta-Q)<=0.000001*Q=>1->Z
+FCD(J,1Exp99,I,L)
+Ans->Y
+Lbl C
+ClrText
+Locate 1,1,"RESULTADO CONTRASTE"
+If Z=1
+Then Locate 1,2,"Critico"
+Locate 10,2,RndFix(X,P)
+Else Locate 1,2,"Critico no verif."
+IfEnd
+Locate 1,3,"p-valor"
+Locate 10,3,Y
+If Y<=Q
+Then Red Locate 1,4,"Rechazar H0"
+Else Green Locate 1,4,"No rechazar H0"
+IfEnd
+Locate 1,5,"Normal, indep.,"
+Locate 1,6,"var. comun y rango"
+Locate 1,7,"EXE / EXIT menu"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta<>31 And Theta<>47
+Goto 3
+Lbl O
+ClrText
+"t crit no verificado"Disps
+Goto 3
+Lbl A
+ClrText
+"MCE o gl insuficiente"Disps
+Goto 3
+Lbl E
+ClrText
+"Revise K y M:"
+"forma o rango"Disps
+Goto 3
+Lbl 8
+ClrText
+"Datos insuficientes"
+"o entrada invalida"Disps
+Goto 0
+Lbl 9
+ClrText
+Red "Diseno singular"
+"o mal condicionado"Disps
+Goto 0
+Lbl J
+ClrText
+"Revise SST/intercepto"Disps
+Goto 3

@@ -1,0 +1,5 @@
+# Pruebas preservadas
+
+`tests/sub09b/` contiene las suites heredadas y SUB, con rutas de ejecución adaptadas a `src/` para un checkout público. Se conservaron las aserciones numéricas. El test del PDF histórico se omite cuando ese archivo no está presente en el checkout público. Las copias originales y los generadores históricos permanecen locales fuera del índice de Git.
+
+Para un checkout limpio usa `python tools/empaquetar_sub09b.py` y `python tools/probar_checkout.py` para la revisión histórica; usa `python tools/empaquetar_sub09b_actual.py` y `python tools/probar_sub09b_actual.py` para los 119 actuales. `python tools/ejecutar_validacion.py` corre y registra cada suite por revisión, incluidas las 16 pruebas nuevas de `test_actual_119.py`. Ejecuta desde la raíz, con Python 3.11 y las dependencias de `requirements-desktop.txt`. Estas herramientas son de escritorio; NumPy y SciPy no se transfieren a la calculadora. La batería se ejecutó en `.venv` con CPython 3.11.18. Consulta [resultados](../docs/validacion/RESULTADOS.md).

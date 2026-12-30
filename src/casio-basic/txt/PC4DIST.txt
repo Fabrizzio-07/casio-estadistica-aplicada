@@ -1,0 +1,100 @@
+'ProgramMode:RUN
+Lbl 0
+ClrText
+Locate 1,1,"PC4 PRUEBA DIST"
+Locate 1,2,"1 InvFCD   2 FCD"
+Locate 1,3,"3 InvTCD   4 tCD"
+Locate 1,4,"I,J,L,Q,X,Y,Theta"
+Locate 1,5,"Usar fuera del ajuste"
+Locate 1,7,"EXIT salir"
+While Getkey<>0
+WhileEnd
+Do
+Getkey->Theta
+LpWhile Theta=0
+Theta=47=>Stop
+Theta=72=>Goto 1
+Theta=62=>Goto 2
+Theta=52=>Goto 3
+Theta=73=>Goto 4
+Goto 0
+Lbl 1
+ClrText
+"gl num (1 ref)"?->I
+"gl den (3 ref)"?->L
+"Alfa (0 usa 0.05)"?->Q
+Q=0=>0.05->Q
+(I<1 Or L<1 Or I<>Int I Or L<>Int L Or Q<=0 Or Q>=1)=>Goto 9
+Q->Y
+"EXE prueba InvFCD"Disps
+InvFCD(Y,I,L)
+Ans->X
+FCD(X,1Exp99,I,L)
+Ans->Theta
+If Abs (Theta-Q)>0.000001*Q And 1-Q<1
+Then 1-Q->Y
+InvFCD(Y,I,L)
+Ans->X
+FCD(X,1Exp99,I,L)
+Ans->Theta
+IfEnd
+Theta->Y
+Abs (Y-Q)>0.000001*Q=>Goto A
+"F crit: cola derecha"Disps
+XDisps
+"Area a la derecha"Disps
+YDisps
+Goto 0
+Lbl 2
+ClrText
+"F (30 ref)"?->J
+"gl num (1 ref)"?->I
+"gl den (3 ref)"?->L
+(J<0 Or I<1 Or L<1 Or I<>Int I Or L<>Int L)=>Goto 9
+"EXE prueba FCD"Disps
+FCD(J,1Exp99,I,L)
+Ans->Y
+"Probabilidad F"Disps
+YDisps
+Goto 0
+Lbl 3
+ClrText
+"gl (3 ref)"?->L
+"Alfa (0 usa 0.05)"?->Q
+Q=0=>0.05->Q
+(L<1 Or L<>Int L Or Q<=0 Or Q>=1)=>Goto 9
+Q/2->Y
+"EXE prueba InvTCD"Disps
+InvTCD(Y,L)
+Ans->X
+tCD(X,1Exp99,L)
+Ans->Theta
+If Abs (Theta-Q/2)>0.000001*(Q/2)
+Then 0-X->X
+tCD(X,1Exp99,L)
+Ans->Theta
+IfEnd
+Theta->Y
+Abs (Y-Q/2)>0.000001*(Q/2)=>Goto A
+"Critico t bilateral"Disps
+XDisps
+"Area a la derecha"Disps
+YDisps
+Goto 0
+Lbl 4
+ClrText
+"t observado"?->J
+"gl (3 ref)"?->L
+(L<1 Or L<>Int L)=>Goto 9
+"EXE prueba tCD"Disps
+tCD(J,1Exp99,L)
+Ans->Y
+"Prob. t cola derecha"Disps
+YDisps
+Goto 0
+Lbl 9
+"Datos invalidos"Disps
+Goto 0
+Lbl A
+"Critico no verificado"Disps
+Goto 0

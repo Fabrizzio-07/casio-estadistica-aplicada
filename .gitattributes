@@ -1,0 +1,2 @@
+# Preserve calculator source bytes, including original line endings.
+src/** -text
